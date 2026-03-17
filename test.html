@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>C++ WebAssembly Test</title>
+  <style>
+    body { 
+      margin: 0; 
+      min-height: 100vh; 
+      background: #222; 
+      display: flex; 
+      flex-direction: column; 
+      justify-content: center; 
+      align-items: start; 
+      color: #fff;
+      font-family: sans-serif;
+    }
+  </style>
+</head>
+<body>
+  <h1>C++ WASM Test</h1>
+  <p>브라우저 콘솔을 확인하세요.</p>
+  <script type="module">
+    import Module from './test.js'; // JS 모듈 로드
+
+    async function run() {
+      const instance = await Module(); // WASM 초기화
+      console.log("WASM 모듈 로드 완료!");
+      // main()은 이미 WASM에서 실행됨, emscripten_console_log가 브라우저 콘솔에 출력
+    }
+
+    run();
+    console.log('/??',Module)
+  </script>
+  <!-- <script  src="test.cjs"></script>
+  <script>
+    TestModule().then(instance => {
+      console.log("WASM 로드 완료!");
+    });
+  </script> -->
+</body>
+</html>
